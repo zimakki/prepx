@@ -5,10 +5,18 @@ defmodule Prepx.MixProject do
     [
       app: :prepx,
       version: "0.1.0",
-      elixir: "~> 1.18",
+      elixir: "~> 1.20",
+      elixirc_options: [warnings_as_errors: true],
       start_permanent: Mix.env() == :prod,
+      aliases: aliases(),
       deps: deps(),
       escript: escript()
+    ]
+  end
+
+  def cli do
+    [
+      preferred_envs: [precommit: :test]
     ]
   end
 
@@ -26,6 +34,17 @@ defmodule Prepx.MixProject do
       {:mox, "~> 1.0", only: :test}
       # {:dep_from_hexpm, "~> 0.3.0"},
       # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}
+    ]
+  end
+
+  defp aliases do
+    [
+      precommit: [
+        "compile --warnings-as-errors",
+        "deps.unlock --check-unused",
+        "format --check-formatted",
+        "test --warnings-as-errors"
+      ]
     ]
   end
 

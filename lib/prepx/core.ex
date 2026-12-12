@@ -36,12 +36,18 @@ defmodule Prepx.Core do
       |> build_file_tree()
       |> case do
         {:ok, map} -> map
-        map when is_map(map) -> map
-        _ -> %{}
+        {:error, _} -> %{}
       end
 
     output =
-      ["Directory Tree:", "```", Enum.join(format_tree(tree_map), "\n"), "```", "", "File Contents:"] ++
+      [
+        "Directory Tree:",
+        "```",
+        Enum.join(format_tree(tree_map), "\n"),
+        "```",
+        "",
+        "File Contents:"
+      ] ++
         Enum.flat_map(tracked_files, fn {abs_path, rel_path} ->
           process_file(abs_path, rel_path)
         end)

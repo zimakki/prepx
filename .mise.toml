@@ -1,4 +1,4 @@
 [tools]
-elixir = "1.18.3-otp-27"
-erlang = "27.3"
+elixir = "1.20.5-otp-29"
+erlang = "29.2"
 nodejs = '20.19.0'
